@@ -141,7 +141,7 @@ proc adi_project {project_name {mode 0} {parameter_list {}} } {
     set board [lindex [lsearch -all -inline [get_board_parts] *k26*] end]
   }
   if [regexp "_cricket_sdr" $project_name] {
-    # TODO: set proper device
+    # TODO: set "xc7z020clg400-2" device
     set device "xc7z020clg484-1"
     set board "not-applicable"
   }

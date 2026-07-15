@@ -17,10 +17,6 @@ adi_project_files adrv9001_cricket_sdr [list \
   "$ad_hdl_dir/library/common/ad_iobuf.v" \
   "$ad_hdl_dir/projects/common/cricket_sdr/cricket_sdr_system_constr.xdc" ]
 
-# This fixes '[Timing 38-282] The design failed to meet the timing' critical warning
-set_property strategy Performance_Retiming [get_runs impl_1]
-
 set_property PROCESSING_ORDER LATE [get_files system_constr.xdc]
 
 adi_project_run adrv9001_cricket_sdr
-
