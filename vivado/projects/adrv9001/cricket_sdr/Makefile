@@ -6,7 +6,7 @@
 
 PROJECT_NAME := adrv9001_cricket_sdr
 
-M_DEPS += cmos_constr.xdc
+M_DEPS += lvds_constr.xdc
 M_DEPS += ../common/adrv9001_bd.tcl
 M_DEPS += ../../scripts/adi_pd.tcl
 M_DEPS += ../../common/cricket_sdr/cricket_sdr_system_constr.xdc

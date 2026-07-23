@@ -60,7 +60,7 @@ module system_top (
   inout                   fixed_io_ps_porb,
   inout                   fixed_io_ps_srstb,
 
-  inout       [31:0]      gpio_bd,
+  inout       [5:0]       gpio_bd,
 
   input                   otg_vbusoc,
 
@@ -141,10 +141,6 @@ module system_top (
   input                   fpga_ref_clk_p,
   input                   fpga_ref_clk_n,
 
-  inout                   sm_fan_tach,
-  input                   vadj_err,
-  output                  platform_status,
-
   inout                   tdd_sync
 );
 
@@ -195,24 +191,21 @@ module system_top (
 
   assign mssi_sync = gpio_o[54];
 
-  assign platform_status = vadj_err;
-
   ad_iobuf #(
-    .DATA_WIDTH(32)
+    .DATA_WIDTH(6)
   ) i_iobuf_carrier (
-    .dio_t(gpio_t[31:0]),
-    .dio_i(gpio_o[31:0]),
-    .dio_o(gpio_i[31:0]),
+    .dio_t(gpio_t[5:0]),
+    .dio_i(gpio_o[5:0]),
+    .dio_o(gpio_i[5:0]),
     .dio_p(gpio_bd));
 
   ad_iobuf #(
-    .DATA_WIDTH(16)
+    .DATA_WIDTH(15)
   ) i_iobuf (
-    .dio_t (vadj_err ? {16{1'b1}} : gpio_t[47:32]),
-    .dio_i ({gpio_o[47:32]}),
-    .dio_o ({gpio_i[47:32]}),
-    .dio_p ({sm_fan_tach, // 47
-             reset_trx,   // 46
+    .dio_t ({gpio_t[46:32]}),
+    .dio_i ({gpio_o[46:32]}),
+    .dio_o ({gpio_i[46:32]}),
+    .dio_p ({reset_trx,   // 46
              mode,        // 45
              gp_int,      // 44
              dgpio_11,    // 43
@@ -228,13 +221,13 @@ module system_top (
              dgpio_1,     // 33
              dgpio_0 })); // 32
 
-  assign gpio_rx1_enable_in = gpio_o[48];
-  assign gpio_rx2_enable_in = gpio_o[49];
-  assign gpio_tx1_enable_in = gpio_o[50];
-  assign gpio_tx2_enable_in = gpio_o[51];
+  assign gpio_rx1_enable_in = gpio_o[47];
+  assign gpio_rx2_enable_in = gpio_o[48];
+  assign gpio_tx1_enable_in = gpio_o[49];
+  assign gpio_tx2_enable_in = gpio_o[50];
 
   assign gpio_i[54:48] = gpio_o[54:48];
-  assign gpio_i[55] = vadj_err;
+  assign gpio_i[55] = 1'b0;
   assign gpio_i[63:56] = gpio_o[63:56];
 
   assign tdd_sync_loc = gpio_o[56];
@@ -276,7 +269,7 @@ module system_top (
     .mcs_in (fpga_mcs_in),
     .mcs_out (mcs_out),
 
-    .tx_output_enable (~vadj_err),
+    .tx_output_enable (1'b1),
 
     .rx1_dclk_in_n (rx1_dclk_in_n),
     .rx1_dclk_in_p (rx1_dclk_in_p),
@@ -350,13 +343,13 @@ module system_top (
     .spi1_sdo_i (1'b0),
     .spi1_sdo_o ());
 
-  assign spi_clk = vadj_err ? 1'bz : spi_clk_s;
-  assign spi_en  = vadj_err ? 1'bz : spi_en_s;
-  assign spi_dio = vadj_err ? 1'bz : spi_dio_s;
+  assign spi_clk = spi_clk_s;
+  assign spi_en  = spi_en_s;
+  assign spi_dio = spi_dio_s;
 
-  assign rx1_enable = vadj_err ? 1'bz : rx1_enable_s;
-  assign rx2_enable = vadj_err ? 1'bz : rx2_enable_s;
-  assign tx1_enable = vadj_err ? 1'bz : tx1_enable_s;
-  assign tx2_enable = vadj_err ? 1'bz : tx2_enable_s;
+  assign rx1_enable = rx1_enable_s;
+  assign rx2_enable = rx2_enable_s;
+  assign tx1_enable = tx1_enable_s;
+  assign tx2_enable = tx2_enable_s;
 
 endmodule

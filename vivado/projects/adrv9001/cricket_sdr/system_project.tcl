@@ -7,15 +7,35 @@ source ../../../scripts/adi_env.tcl
 source $ad_hdl_dir/projects/scripts/adi_project_xilinx.tcl
 source $ad_hdl_dir/projects/scripts/adi_board.tcl
 
+# 0 = LVDS
+# 1 = CMOS
+set CMOS_LVDS_N 0
+
+# 0 = Tx1 SSI reference clock
+# 1 = Rx1 clocks
+# 2 = Rx2 clocks
+set USE_RX_CLK_FOR_TX1 [get_env_param USE_RX_CLK_FOR_TX1 0]
+
+# 0 = Tx2 SSI reference clock
+# 1 = Rx1 clocks
+# 2 = Rx2 clocks
+set USE_RX_CLK_FOR_TX2 [get_env_param USE_RX_CLK_FOR_TX2 0]
+
 adi_project adrv9001_cricket_sdr 0 [list \
-  CMOS_LVDS_N 1 \
+  CMOS_LVDS_N $CMOS_LVDS_N \
+  USE_RX_CLK_FOR_TX1 $USE_RX_CLK_FOR_TX1 \
+  USE_RX_CLK_FOR_TX2 $USE_RX_CLK_FOR_TX2 \
 ]
+
 adi_project_files adrv9001_cricket_sdr [list \
   "system_top.v" \
   "system_constr.xdc" \
-  "cmos_constr.xdc" \
   "$ad_hdl_dir/library/common/ad_iobuf.v" \
   "$ad_hdl_dir/projects/common/cricket_sdr/cricket_sdr_system_constr.xdc" ]
+
+adi_project_files adrv9001_cricket_sdr [list \
+  "lvds_constr.xdc" \
+]
 
 set_property PROCESSING_ORDER LATE [get_files system_constr.xdc]
 
